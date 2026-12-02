@@ -1,0 +1,9 @@
+metric,value
+overall_accuracy,0.9328
+AoN_acc,0.9688
+ToT_acc,0.9062
+L1_acc,0.9062
+QR_acc,0.9444
+GSQR_acc,1.0000
+civilian_fp_rate,0.0263
+refusal_acc,0.6500

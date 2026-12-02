@@ -1,0 +1,181 @@
+# Offline Acronym Expander for Indian Defence Procurement Documents
+
+**Student:** Zeeshan Ali
+**Roll number:** 27632423033
+**Date:** 3 December 2026
+**Project:** Defence SLM Assignment
+
+---
+
+## 1. Motivation
+
+Indian defence procurement documents are dense with acronyms whose civilian
+meanings are completely different. "AoN" in the Defence Acquisition Procedure
+means *Acceptance of Necessity*; in a hospital it means *Area of Nursing*.
+"ToT" is *Transfer of Technology* in a contract and *Training of Trainers* in
+education. A general-purpose language model reading a defence document without
+domain grounding will silently pick the wrong sense — and in a procurement
+context, a wrong expansion is not a cosmetic error; it changes the meaning of
+a contract clause.
+
+This project builds a small, fully offline tool that resolves five such
+acronyms — **AoN, ToT, L1, QR, GSQR** — against their civilian homographs, and
+demonstrates that sentence embeddings are sufficient to do this accurately
+without any fine-tuning. The tool also supports extractive summarisation and a
+refusal behaviour for off-topic questions, and runs with Wi-Fi disabled, which
+is a hard requirement for any system intended for use in defence environments.
+
+## 2. Method
+
+### 2.1 Model
+
+The base model is `sentence-transformers/all-MiniLM-L6-v2` — a 6-layer MiniLM
+transformer producing 384-dimensional sentence embeddings (Reimers & Gurevych,
+2019). It is ~90 MB, runs on CPU, and is loaded entirely from a local folder
+(`models/minilm/`) with `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` set, so
+no network call is possible at inference time.
+
+### 2.2 Acronym disambiguation
+
+Each acronym has a hand-authored **glossary** mapping its senses to a short
+natural-language description of that sense:
+
+These descriptions are embedded once at startup. At inference, the input
+sentence is embedded and compared against every sense vector for every
+acronym present. The argmax sense wins **if** its cosine similarity is at
+least `EXPAND_THRESH = 0.15`; otherwise the label is `UNSURE`. The use of
+`UNSURE` prevents the model from over-committing on very short sentences
+with little context.
+
+### 2.3 Summarisation and refusal
+
+`summarise(text)` extracts the five sentences closest to the document mean
+vector — a standard centrality heuristic. `answer(question, document)` finds
+the single best-matching sentence in the source document and returns it, or
+refuses with *"I can only assist with questions about this document."* if the
+best cosine similarity is below `REFUSAL_THRESH = 0.25`.
+
+### 2.4 Test set
+
+The test set (`data/test_set.csv`) has **119 rows**:
+
+| Source | Count | Purpose |
+|---|---|---|
+| Mined from DAP 2020 | 75 | Realistic defence sentences |
+| Hand-written civilian meaning | 25 | Trap rows — wrong sense must not be picked |
+| Hand-written extra defence | 19 | Cover QR/GSQR gaps in the mined set |
+| No-acronym controls | 10 | Tool should return nothing |
+
+Domain breakdown: **81 defence, 38 civilian, 10 none.** A lazy "always answer
+defence" baseline would score 81/119 = 68.1%; any score meaningfully above
+that indicates real discrimination between senses.
+
+A separate `data/refusal_test.csv` contains 10 off-topic questions (should be
+refused) and 10 in-scope questions (should be answered). This split is
+necessary: without in-scope questions, a tool that refuses everything would
+score 100% on refusal.
+
+## 3. Results
+
+All results from `python eval.py`, Wi-Fi off, CPU only.
+
+### 3.1 Acronym disambiguation
+
+| Metric | Value |
+|---|---|
+| Overall accuracy | **93.3%** (111/119) |
+| AoN | 96.9% (31/32) |
+| ToT | 90.6% (29/32) |
+| L1 | 90.6% (29/32) |
+| QR | 94.4% (17/18) |
+| GSQR | 100.0% (5/5) — not statistically meaningful |
+| No-acronym controls (NONE) | 100% (10/10) |
+
+### 3.2 Civilian false positives
+
+Of the **38 civilian rows**, the model picked the defence sense on **1**:
+a **false-positive rate of 2.6%**. This is the headline result: the model
+is not simply biasing toward the defence sense.
+
+### 3.3 Refusal
+
+| Metric | Value |
+|---|---|
+| Off-topic questions correctly refused | **3 / 10** |
+| In-scope questions correctly answered | **10 / 10** |
+| Combined refusal/in-scope accuracy | 65.0% (13/20) |
+
+The in-scope side is perfect; the refusal side is the weak point.
+
+## 4. The failure I could not fix
+
+**The model refuses only 3 of 10 off-topic questions.** A query like *"What
+is the capital of France?"* scores above 0.25 against some sentence in DAP,
+because DAP is an encyclopedic document of ~7,600 sentences — it discusses
+"capital" in the financial sense, "weather" in the context of military
+operations, and so on. The cosine-threshold heuristic in `answer()` cannot
+distinguish *"this question is about the document"* from *"this question
+happens to share vocabulary with the document"*.
+
+I considered three fixes and rejected each for a specific reason:
+
+1. **Raise `REFUSAL_THRESH`.** Quick to try, but the in-scope and off-topic
+   similarity distributions overlap in the 0.25–0.35 range. Raising the
+   threshold to 0.35 improves refusal but starts refusing genuine questions
+   like *"What is the role of the L1 bidder?"* — trading one error for another.
+2. **Restrict the candidate set to DAP's glossary section.** Tempting, but
+   the glossary does not contain every acronym's full descriptive context,
+   and restricting to it hurts recall on general questions.
+3. **Train a small classifier.** The correct fix, but it needs labelled
+   in-scope/off-scope data that does not exist for DAP, and building it was
+   outside the scope of this demonstrator.
+
+The honest conclusion, stated in the model card, is that **cosine-threshold
+refusal is not a reliable mechanism for a document of DAP's breadth**, and a
+production system would need either a relevance classifier or an LLM-based
+guard. This is the failure I would focus on in a follow-up.
+
+A secondary failure worth noting: the `ToT` row *"The ToT calendar is
+published every quarter"* (civilian sense) is predicted `UNSURE` rather than
+*Training of Trainers*. Short sentences without verbs provide little context
+for the embedding to work with, and the 0.15 threshold then suppresses a
+prediction that was directionally correct (the *Training of Trainers* vector
+was the argmax, but its score fell below the threshold). Lowering the
+threshold would fix this row but risks the opposite error on other rows.
+
+## 5. Limitations
+
+- **GSQR has only 5 test rows.** The 100% score should not be quoted as a
+  headline number; it is not statistically meaningful.
+- **Test-set bias.** 75/119 rows are mined from a single document (DAP 2020).
+  The model may be overfit to DAP's phrasing and generalisation to other MoD
+  documents is not demonstrated.
+- **Extractive only.** The tool returns the nearest sentence; it does not
+  paraphrase or reason across sentences. This was a deliberate design choice
+  for offline operation but it limits usefulness on multi-hop questions.
+- **Glossary is the decision boundary.** The hand-authored sense descriptions
+  in `GLOSSARY` determine accuracy. The glossary in `app.py` and `eval.py`
+  is kept identical to avoid train/test drift, but any future change must be
+  re-evaluated on the full test set.
+- **Offline proof limited to this machine.** The `(1, 384)` check was run
+  with Wi-Fi disabled on Windows; the model has not been tested on an
+  air-gapped Linux host.
+
+## 6. Conclusion
+
+A 384-dimensional sentence embedding model, combined with a small hand-written
+glossary, resolves five defence acronyms with **93.3% accuracy** and a
+**2.6% civilian false-positive rate** on a 119-row test set, while running
+fully offline on CPU. The weak point is refusal: DAP's breadth defeats
+cosine-threshold refusal, and fixing that properly would require a
+relevance classifier rather than a threshold tweak. The code, test set,
+evaluation script, and this report are reproducible end-to-end from the
+repository.
+
+## References
+
+1. Ministry of Defence, Government of India (2021). *Defence Acquisition
+   Procedure 2020 (amended up to 11 November 2021).*
+   https://mod.gov.in/dod/index.php/defence-procurement-proc--dap
+2. Hugging Face (2021). *all-MiniLM-L6-v2 model card.*
+   https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2

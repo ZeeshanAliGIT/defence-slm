@@ -1,0 +1,120 @@
+acronym,sentence,correct_expansion,source,gold_domain
+AoN,"Foreign vendors will need to discharge offsets in all Buy (Global) cases with Acceptance of Necessity (AoN) cost of ൟ2000 crores or more, other than all ab-initio Single Vendor Cases, including procurements based on IGA/FMS.",Acceptance of Necessity,DAP2020,defence
+AoN,The AoN according authority may approve higher or lower threshold of IC than that stipulated for various categories.,Acceptance of Necessity,DAP2020,defence
+AoN,Detailed justification for the same should be submitted while seeking AoN.,Acceptance of Necessity,DAP2020,defence
+AoN,"This would help set the requirements clearly and help in deriving the system specifications so that grant of AoN for major systems included in the ICDP, take note of the lead times needed to develop, test, evaluate and productionise the systems required.",Acceptance of Necessity,DAP2020,defence
+AoN,"(c) Based on the DCAP, each SHQ shall prepare a two-year roll-on acquisition plan, to be called Annual Acquisition Plan (AAP), before the commencement of each financial year, which shall form the basis for initiation of every acquisition proposal for AoN.",Acceptance of Necessity,DAP2020,defence
+AoN,Acquisition proposals not included in the AAP may also be initiated by SHQ on account of unforeseen circumstances and will be included in the relevant section of the AAP after grant of AoN.,Acceptance of Necessity,DAP2020,defence
+AoN,"However, AoN for such cases being processed within the overall budget estimates as prescribed for AAP.",Acceptance of Necessity,DAP2020,defence
+AoN,Applicability of provisions of DAP to ongoing cases will be as under:- (a) Pre-AoN Stage (Hosting of RFI Till Circulation of SoC for External Comments).,Acceptance of Necessity,DAP2020,defence
+AoN,(b) AoN Stage (SoC Circulated for External Comments Till Prior to Issue of RFP).,Acceptance of Necessity,DAP2020,defence
+AoN,"(i) In cases where AoN has not been granted, an addendum to the SoC, as per provisions of DAP 2020, will be circulated by SHQ to all stakeholders and AoN processed under DAP 2020.",Acceptance of Necessity,DAP2020,defence
+AoN,"(ii) In cases where SQRs have already been approved, as a onetime measure, AoN may be taken within one year of promulgation of DAP 2020, irrespective of time lapsed.",Acceptance of Necessity,DAP2020,defence
+AoN,AoN validity will automatically be increased by three months and RFP in these cases will be issued as per DAP 2020.,Acceptance of Necessity,DAP2020,defence
+AoN,"All cases, where RFP has been issued, will be progressed as per provisions of the earlier DPP under which the AoN has been accorded.",Acceptance of Necessity,DAP2020,defence
+AoN,"All Make and D & D cases, where commercial RFP has not been issued, will be migrated to DAP 2020 and AoN will be automatically deemed to have been accorded under provisions of DAP 2020 and suitably aligned.",Acceptance of Necessity,DAP2020,defence
+AoN,(e) To generate inputs for structuring of the AoN and RFP.,Acceptance of Necessity,DAP2020,defence
+AoN,"The provision to incorporate Essential Parameters - B will be used only when required, with approval of AoN according authority and will not be 27 used when two or more vendors claim to possess the same at the RFI stage.",Acceptance of Necessity,DAP2020,defence
+AoN,"Equipment successfully meeting the EPP parameters will be awarded a credit score of up to 10%, for evaluation of L1, with each individual attribute not exceeding a credit score of up to 3%, as approved by the AoN according authority.",Acceptance of Necessity,DAP2020,defence
+AoN,A copy of the approved SQR/JSQR along with the ‘Comparative Analysis of Specifications’ of similar products available in the World and domestic market as per Paragraph 15 above would be submitted along with the ‘Statement of Case’ (SoC) for seeking AoN.,Acceptance of Necessity,DAP2020,defence
+AoN,"There may be situations wherein SQRs need to be amended post accord of AoN, till issue of RFP.",Acceptance of Necessity,DAP2020,defence
+AoN,"In case the requirement is to amend Operational and Technical parameters of SQR, the approval for same would be accorded by AoN according authority.",Acceptance of Necessity,DAP2020,defence
+AoN,AoN based on SQRs/JSQRs will be obtained by SHQ within one year of their approval by the respective SEPC /ISEPC.,Acceptance of Necessity,DAP2020,defence
+AoN,Extension for obtaining AoN till upto six months after the stipulated one year may be granted by respective CISC/VCOAS/VCNS/DCAS/DGICG and a further extension of six months by DG (Acquisition).,Acceptance of Necessity,DAP2020,defence
+AoN,"In order to seek AoN, the SHQ will carry out detailed internal consultations and prepare a draft Statement of Case (SoC) as per format at Appendix B, assisted by guidelines at Appendix C.",Acceptance of Necessity,DAP2020,defence
+AoN,A copy of the approved SQRs/JSQRs along with the ‘Comparative Analysis of Specifications’ of similar products available in the World and domestic market as per Paragraph 15 above would be submitted along with the SoC for seeking AoN.,Acceptance of Necessity,DAP2020,defence
+ToT,"In case of ‘Buy and Make (Indian)’ category, if the material is not being manufactured in the country, ToT for manufacture of materials may be sought.",Transfer of Technology,DAP2020,defence
+ToT,10 (ab) Inclusion of ToT for manufacture and validation of materials in licensed manufacture projects by Production Agencies (PAs) or suitable Indian Material Manufacturers.,Transfer of Technology,DAP2020,defence
+ToT,"(b) Scope, depth and range of ToT being offered as well key technologies and materials required for manufacturing, identified by SHQ in consultation with other stakeholders, as applicable.",Transfer of Technology,DAP2020,defence
+ToT,"Willingness and ability to transfer desired technologies to Indian industry or to a Joint Venture (JV), in case Transfer of Technology (ToT) is envisaged.",Transfer of Technology,DAP2020,defence
+ToT,(v) To procure indigenous raw materials or facilitate ToT for production of raw materials.,Transfer of Technology,DAP2020,defence
+ToT,"(b) Cases which are being undertaken by DRDO/DPSUs/OFB/Indian private industry as Design and Development projects or ToT has been obtained earlier by an Indian vendor, would not fall in the category of Single Vendor cases.",Transfer of Technology,DAP2020,defence
+ToT,"(c) If DPSUs/OFB/Indian private industry signs a MoU with a foreign firm for co- production/ToT/procurement of equipment to be offered to Services with approval of DAC, then such procurements, at a later point of time, would not be considered Single Vendor Cases.",Transfer of Technology,DAP2020,defence
+ToT,"However, representatives of DRDO will be associated with in the collegiate vetting of RFPs involving ToT.",Transfer of Technology,DAP2020,defence
+ToT,"Vendors, while responding to the RFP, shall ensure that their foreign partner(s) from whom ToT is obtained should be OEMs or their authorised licensees, design agencies or government sponsored export agencies.",Transfer of Technology,DAP2020,defence
+ToT,Care should be taken that the RFP clearly brings out the verifiable scope of range and depth of ToT required.,Transfer of Technology,DAP2020,defence
+ToT,"(d) Making Indian ToT partner as a global/regional hub for manufacturing systems, sub-systems, assemblies, components, spares, materials, etc of the main equipment.",Transfer of Technology,DAP2020,defence
+ToT,"AoN according authority may choose to incentivise enhanced ToT or IC, on case to case basis.",Transfer of Technology,DAP2020,defence
+ToT,Incentive will only be payable post proper verification of enhanced ToT/IC.,Transfer of Technology,DAP2020,defence
+ToT,"If such incentivisation is proposed to be included in L-1 determination, suitable penalties for failure to deliver enhanced ToT or IC, must be defined upfront in RFP and Contract.",Transfer of Technology,DAP2020,defence
+ToT,"For Buy & Make (Indian) and Buy (Global) category cases, the provision of ToT to an Indian vendor for setting-up maintenance infrastructure would be approved by AoN according authority.",Transfer of Technology,DAP2020,defence
+ToT,The RFP would spell out specific requirements of ToT for Maintenance Infrastructure covering all/any of the following aspects:- (a) Ensure Indian entity is able to support operation and deployment of the platform/equipment on sustainable basis.,Transfer of Technology,DAP2020,defence
+ToT,"Spares, repairs and services support required from vendor for ToT to Indian entity would be implemented under long term contract.",Transfer of Technology,DAP2020,defence
+ToT,"In addition, cases where ToT is involved, TEC may also include representatives of PA nominated by AoN according authority for absorption of ToT/ DRDO (in cases involving ToT or Indigenous design).",Transfer of Technology,DAP2020,defence
+ToT,"Cases where ToT for maintenance infrastructure to an Indian entity is sought, the TEC will examine the joint compliance of the OEM and the Indian entity for establishing the required maintenance infrastructure as laid down in the RFP.",Transfer of Technology,DAP2020,defence
+ToT,"For trials of equipment involving ToT, representative of Production Agency (PA)/Development cum Production Partner (DcPP), may be included as an Associate Member.",Transfer of Technology,DAP2020,defence
+ToT,"In cases, where ToT for Maintenance Infrastructure is being sought, the Maintenance Contract involving the OEM and the industry receiving the technology would also be negotiated along with the Main Contract.",Transfer of Technology,DAP2020,defence
+ToT,The guiding principle in such cases shall be to maximise IC as well as ToT.,Transfer of Technology,DAP2020,defence
+ToT,GOI is desirous of license production of equipment after acquiring ToT in the case.,Transfer of Technology,DAP2020,defence
+L1,"Equipment successfully meeting the EPP parameters will be awarded a credit score of up to 10%, for evaluation of L1, with each individual attribute not exceeding a credit score of up to 3%, as approved by the AoN according authority.",Lowest bidder,DAP2020,defence
+L1,"In such cases, if the equipment supplied by a vendor does not have the EPP, then the commercial quote of the vendor, for the purpose of L1 determination, remains as it is.",Lowest bidder,DAP2020,defence
+L1,A format will be enclosed for submission along with commercial offer to facilitate preparation of Comparative Statement of Tenders (CST) duly incorporating credit score for EPP wherever applicable and identification of Lowest (L1) vendor.,Lowest bidder,DAP2020,defence
+L1,Comparative Statement of Tenders (CST) and Declaration of L1 Vendor.,Lowest bidder,DAP2020,defence
+L1,The CNC would prepare a CST for evaluating the offers and determine the lowest acceptable offer (L1 Vendor).,Lowest bidder,DAP2020,defence
+L1,"Declaration of the L1 Vendor will be done by the CNC at a predetermined date and time, previously intimated to these vendors.",Lowest bidder,DAP2020,defence
+L1,The RFP in multi-vendor cases should clearly lay down that no price negotiations would be carried out with the L1 vendor once the reasonability of the price quoted by the vendor is established.,Lowest bidder,DAP2020,defence
+L1,"L1 in such cases will be determined after deducting the cost of the DPSU/OFB/private vendor supplied BNE, from the total cost quoted by the vendor.",Lowest bidder,DAP2020,defence
+L1,"If the number of single vendor BNE items is large, the RFP Collegiate may restrict the list of items to be excluded from L1 determination, based on the total cost of each item and its impact on L1 determination and included in the RFP accordingly.",Lowest bidder,DAP2020,defence
+L1,"In cases, owing to longer gestation time, the L1 vendor may offer latest specifications for obsolescence management of the equipment at no additional cost, at the CNC stage.",Lowest bidder,DAP2020,defence
+L1,"The CNC would also negotiate the terms of Life Cycle Support Contract along with the Main Contract, where applicable, and would finalise the following with the L1 vendor:- (a) Assured supply of information on product/technological improvement, modifications and upgrades.",Lowest bidder,DAP2020,defence
+L1,ATP for the equipment of L1 vendor finalised during the Technical Trials will be submitted during the process of the CNC and included in the draft contract.,Lowest bidder,DAP2020,defence
+L1,56 Vetting of the Draft Contract may commence once the L1 vendor is declared.,Lowest bidder,DAP2020,defence
+L1,"(d) Amongst the vendors cleared by GS evaluation, a Contract Negotiations Committee would decide the lowest cost bidder (L1) and conclude the appropriate contract.",Lowest bidder,DAP2020,defence
+L1,(ii) Involve the Government of L1 bidder if required.,Lowest bidder,DAP2020,defence
+L1,"Offset Credits for Investment in Defence Manufacturing 5.4 Where the discharge of offset obligation is proposed in terms of Paragraph 3.1(b), L1 vendor must provide a Detailed Project Report (DPR) with cost break-up.",Lowest bidder,DAP2020,defence
+L1,This cost quoted by the Bidders at Sl (J) of Price bid format at Appendix N would be counted towards determination of L1 and will be paid as per the price quoted if the service is utilized for extending the preserved life.,Lowest bidder,DAP2020,defence
+L1,"Negotiations for Long-Term Rate Contracts (3 to 5 years) for Spares, Repairs and Man-day rates of Specialists would be conducted concurrently with the (L1) Bidder.",Lowest bidder,DAP2020,defence
+L1,"In cases where EPP are involved, L1 would be decided based on the credit scores earned by the Bidder.",Lowest bidder,DAP2020,defence
+L1,"The Buyer Furnished/Buyer Nominated equipment/system/components (BFE/BNE) to be procured from a single source, if any, would not be included in determination of L1.",Lowest bidder,DAP2020,defence
+L1,For such cases the aspects of advance/stage payments if any and all requisite details for the Bidder to formulate a comprehensive commercial proposal be indicated upfront in the RFP so that selection of L1 is facilitated.,Lowest bidder,DAP2020,defence
+L1,"If EPP is applicable, L1 determination would be as per Para 14(c) of Chapter II.",Lowest bidder,DAP2020,defence
+L1,An Additional Bank Guarantee of % of Base Contract Price of the equipment required with Essential Parameters B would be furnished by the L1 vendor in the form of a Bank Guarantee.,Lowest bidder,DAP2020,defence
+QR,SHQ will ensure that trial methodology is realistic and commensurate to employability and applicability based QR validation.,Qualitative Requirements,DAP2020,defence
+QR,"1.5.2.7 Claim for statutory and other levies to be supported with requisite documents/GST invoice (with QR code, when made applicable)/proof of payment, as applicable.",Qualitative Requirements,DAP2020,defence
+QR,"(g) Claim for statutory and other levies to be supported with requisite documents/GST invoice (with QR code, when made applicable)/proof of payment, as applicable.",Qualitative Requirements,DAP2020,defence
+GSQR,(Copy of approved GSQR/ JSQR/PSQR to be appended) (i) In all cases essential capability and corresponding minimum verifiable functional characteristics (Essential Parameters ‘A’) in a tabulated form be provided.,General Staff Qualitative Requirements,DAP2020,defence
+GSQR,(ii) The specifications/parameters of the equipment given here should be as per the approved GSQR/DPR/OR and no changes/amendments be done there to.,General Staff Qualitative Requirements,DAP2020,defence
+QR,Scan the QR code to pay the electricity bill.,QR code,self-written,civilian
+L1,Please escalate this ticket to L1 support.,Level 1 support,self-written,civilian
+ToT,The ToT workshop for school teachers ends Friday.,Training of Trainers,self-written,civilian
+QR,The QR for the new rifle were issued by the Army.,Qualitative Requirements,self-written,defence
+GSQR,The GSQR for the new rifle was approved by the General Staff.,General Staff Qualitative Requirements,self-written,defence
+AoN,The hospital's AoN staff are on night shift.,Area of Nursing,self-written,civilian
+AoN,The AoN wing handles patient admissions.,Area of Nursing,self-written,civilian
+ToT,She joined the ToT workshop for new teachers.,Training of Trainers,self-written,civilian
+ToT,The ToT calendar is published every quarter.,Training of Trainers,self-written,civilian
+L1,The L1 engineer reset the router.,Level 1 support,self-written,civilian
+L1,Tier-1 L1 support resolved the ticket in ten minutes.,Level 1 support,self-written,civilian
+QR,The menu opens when you scan the QR code on the table.,QR code,self-written,civilian
+QR,QR codes on bus stops show live timings.,QR code,self-written,civilian
+QR,The QR code on the parking meter is broken.,QR code,self-written,civilian
+QR,Please scan the QR code to download the brochure.,QR code,self-written,civilian
+QR,The QR for the new radar were approved before field evaluation.,Qualitative Requirements,self-written,defence
+QR,The vendor's equipment met all QR specified by the General Staff.,Qualitative Requirements,self-written,defence
+GSQR,The GSQR for the rifles specifies a range of 400 metres.,General Staff Qualitative Requirements,self-written,defence
+GSQR,The GSQR was issued by the General Staff after user trials.,General Staff Qualitative Requirements,self-written,defence
+AoN,The AoN department at the hospital hired two nurses.,Area of Nursing,self-written,civilian
+AoN,The AoN supervisor scheduled the ward rounds.,Area of Nursing,self-written,civilian
+AoN,She transferred to the AoN wing after her training.,Area of Nursing,self-written,civilian
+AoN,The AoN team attended a patient safety workshop.,Area of Nursing,self-written,civilian
+AoN,The AoN roster for December is on the noticeboard.,Area of Nursing,self-written,civilian
+AoN,The hospital's AoN staff received new uniforms.,Area of Nursing,self-written,civilian
+ToT,He attended a ToT course to learn how to teach teachers.,Training of Trainers,self-written,civilian
+ToT,The ToT certificate is required before you can instruct.,Training of Trainers,self-written,civilian
+ToT,She completed the ToT module on classroom assessment.,Training of Trainers,self-written,civilian
+ToT,The ToT workshop was postponed to next month.,Training of Trainers,self-written,civilian
+ToT,Participants received a ToT handbook at the end.,Training of Trainers,self-written,civilian
+ToT,The ToT trainer demonstrated a group activity.,Training of Trainers,self-written,civilian
+L1,Call the L1 helpdesk if your password stops working.,Level 1 support,self-written,civilian
+L1,The L1 agent asked me to restart the computer.,Level 1 support,self-written,civilian
+L1,L1 tickets are closed within one business day.,Level 1 support,self-written,civilian
+L1,The L1 team forwarded my case to L2.,Level 1 support,self-written,civilian
+L1,Please contact L1 support before raising a complaint.,Level 1 support,self-written,civilian
+L1,The L1 technician replaced the faulty keyboard.,Level 1 support,self-written,civilian
+QR,Scan the QR code on the poster to register.,QR code,self-written,civilian
+QR,The QR code on the ticket was damaged.,QR code,self-written,civilian
+QR,Pay using the QR code displayed at the counter.,QR code,self-written,civilian
+QR,The QR code links to the event schedule.,QR code,self-written,civilian
+QR,He scanned the QR code to join the Wi-Fi network.,QR code,self-written,civilian
+QR,The QR code on the product box shows the manual.,QR code,self-written,civilian
+QR,Restaurants now use a QR code for digital menus.,QR code,self-written,civilian
