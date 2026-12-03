@@ -1,116 +1,78 @@
-# Defence SLM — Offline Acronym Disambiguation & Document Assistant
+# Defence Document Assistant (offline)
 
-A small, fully offline semantic-search tool over Indian defence procurement
-documents. Given a sentence containing a defence acronym (AoN, ToT, L1, QR,
-GSQR), it picks the correct expansion using sentence embeddings — and
-correctly rejects the *civilian* meaning of the same acronym in non-defence
-contexts.
+An offline assistant for Indian defence procurement text. It does three things:
 
-## What it does
+1. **Acronym expander**: picks the right meaning of an ambiguous acronym from its sentence
+   (e.g. AoN = Acceptance of Necessity vs Area of Nursing).
+2. **Extractive summariser**: copies the most central sentences word for word, so it adds no new facts.
+3. **Question answering with refusal**: retrieves the 3 most relevant sentences, refuses off-topic
+   questions, and (optionally) rewrites the answer with Qwen2.5-1.5B through Ollama.
 
-- **Acronym disambiguation** — `expand(text)` returns, for every acronym in
-  the sentence, the most likely expansion and a similarity score.
-- **Summarisation** — `summarise(text)` extracts the k most central sentences.
-- **Grounded answering with refusal** — `answer(question, document)` returns
-  the best-matching sentence from a document, or refuses if the question is
-  not related to the document.
-- **Gradio demo** — `python app.py` opens a UI at `http://127.0.0.1:7860`.
+Everything runs locally. Internet is needed only once, for setup.
 
-## Offline by design
+## Setup
 
-The model (`all-MiniLM-L6-v2`, 384-dim) is saved to `models/minilm/` once via
-`download_model.py`, then every script loads it from that local folder.
-`HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` are set in `eval.py` so any
-accidental network call fails fast. **The tool runs with Wi-Fi disabled.**
+1. Install packages:
+   `pip install sentence-transformers pymupdf gradio ollama`
+2. Save the embedding model (needs internet once):
+   `python download_model.py`
+3. Optional, for Qwen answers: install Ollama from https://ollama.com/download, then run
+   `ollama pull qwen2.5:1.5b` once. Without Ollama, the demo still works and shows the retrieved
+   source sentences instead.
+4. For `eval.py` only: download DAP 2020 from mod.gov.in and save it as `data/DAP2020.pdf`.
+   (It is not in this repo because of its size.)
 
-## Quick start
+## Run
 
-```powershell
-python -m venv venv
-venv\Scripts\activate
-pip install sentence-transformers pymupdf gradio
+- Demo: `python app.py` and open the printed local link. Paste text or upload a text-based PDF.
+- Evaluation: `python eval.py` (writes `failures.csv`, `hallucination_results.csv`).
 
-python download_model.py
+## Files
 
-python app.py
-```
-
-Open `http://127.0.0.1:7860`. Example query:
-
-```
-The AoN for the rifles was granted and ToT is included.
-```
-
-## Evaluation
-
-```powershell
-python eval.py
-```
-
-Writes `eval_results.csv` and `failures.csv`.
-
-### Results on `data/test_set.csv` (119 rows)
-
-| Metric | Value |
+| File | Purpose |
 |---|---|
-| Overall accuracy | **93.3%** (111/119) |
-| AoN | 96.9% (31/32) |
-| ToT | 90.6% (29/32) |
-| L1 | 90.6% (29/32) |
-| QR | 94.4% (17/18) |
-| GSQR | 100% (5/5 — small sample) |
-| Civilian false-positive rate | **2.6%** (1/38) |
-| Refusal / in-scope | 65.0% (13/20; refuse_ok=3/10, answer_ok=10/10) |
+| `app.py` | Gradio demo |
+| `eval.py` | Evaluation |
+| `download_model.py` | One-time download of all-MiniLM-L6-v2 to `models/minilm` |
+| `data/test_set.csv` | [[119]] labelled test rows |
+| `data/refusal_test.csv` | [[20]] questions, labelled refuse/answer |
+| `data/sources.csv` | Origin and licence of every data source |
+| `failures.csv` | Every wrong prediction from the last eval run |
+| `MODEL_CARD.md`, `report.pdf` | Documentation |
 
-**Note on refusal:** the model refuses only 3 of 10 off-topic questions
-because DAP 2020 contains ~7,600 sentences covering many topics; generic
-queries match above the 0.25 cosine threshold. Raising `REFUSAL_THRESH` to
-~0.35 would improve this at the cost of more false refusals on genuine
-questions. The in-scope side (answer_ok=10/10) is already strong.
+## Results (from `python eval.py`)
 
-## Project layout
+| Measure | Result |
+|---|---|
+| Acronym accuracy (all rows) | [[xx/xxx = xx%]] |
+| Civilian rows given a wrong meaning | [[xx/38 = xx%]] |
+| Refusal test | [[xx/20 = xx%]] |
+| Hallucination check (Qwen, 5 questions, manually labelled) | [[x of 5]] |
 
-```
-defence-slm/
-├── app.py
-├── eval.py
-├── download_model.py
-├── models/minilm/
-├── data/
-│   ├── DAP2020.pdf
-│   ├── test_set.csv
-│   ├── refusal_test.csv
-│   └── sources.csv
-├── eval_results.csv
-├── failures.csv
-├── MODEL_CARD.md
-└── README.md
-```
+## Honest limitations
 
-## Data provenance
+- The summary is extractive, so it generates no new claims. Retrieval can still pick a
+  misleading sentence.
+- Q&A answers rewritten by Qwen are NOT extractive. The only automatic check rejects answers that
+  contain numbers missing from the source. Other invented words, names or acronyms can get through.
+- The hallucination check covers 5 questions labelled by hand, so it is not statistically meaningful.
+- The thresholds (0.15 for UNSURE, 0.25 for refusal) were chosen informally, and not on a separate
+  tuning split. The reported numbers may be optimistic.
+- Only 5 acronyms are disambiguated by context and tested. The 15 extra acronyms in `LOOKUP` are plain
+  dictionary lookups with no test rows, so their accuracy is not measured.
+- Acronym matching is case-sensitive. A badly OCR'd "AON" is missed.
+- GSQR has only [[5]] test rows, so its score is unreliable.
+- Only text-based or searchable PDFs are supported. Image-only scans are not.
+- Citations show the retrieved sentences, not page numbers.
 
-| Source | URL | Licence |
-|---|---|---|
-| Defence Acquisition Procedure 2020 (Nov 2021) | https://mod.gov.in/dod/index.php/defence-procurement-proc--dap | Government of India public document |
+## Data and licences
 
-## Limitations
+See `data/sources.csv`. The main source is the Defence Acquisition Procedure 2020 (Ministry of
+Defence, Government of India, public document). Civilian-meaning sentences and extra defence
+sentences were written by the author.
 
-- **GSQR has only 5 test rows** and only one expansion in the glossary — the
-  100% score is not statistically meaningful.
-- **Refusal is the weakest metric** (3/10 off-topic questions refused). DAP's
-  breadth makes cosine-threshold refusal unreliable; a dedicated classifier
-  or an LLM-based relevance check would be needed in production.
-- **No generative model.** Answers are extractive (nearest sentence), so
-  multi-sentence reasoning is out of scope.
-- **One document.** All mined test rows come from DAP 2020; results may not
-  generalise to other MoD documents until the test set is broadened.
+## AI-tool disclosure
 
-## Reproducing the test set
-
-```powershell
-python use_dap.py
-python clean_testset.py
-python add_civilian.py
-python add_none.py
-python eval.py
-```
+I used an AI assistant ([[Claude / name the tools you actually used]]) to help write and simplify the
+code (`app.py`, `eval.py`), draft test sentences and structure the documentation. I reviewed the code
+and can explain it. The test labels were checked by me.
