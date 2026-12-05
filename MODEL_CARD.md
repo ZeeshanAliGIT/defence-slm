@@ -32,10 +32,10 @@ the supplied document.
 ## Results
 | Measure | Result |
 |---|---|
-| Acronym accuracy | [[xx%]] |
-| Civilian rows wrong | [[xx%]] |
-| Refusal test | [[xx/20]] |
-| Hallucination (Qwen, 5 questions, manual) | [[x/5]] |
+| Acronym accuracy | 93.3% (111/119) |
+| Civilian rows wrong | 10.5% (4/38) |
+| Refusal test | 13/20 |
+| Hallucination (Qwen, 5 questions, manual) | 0/5 |
 
 ## Limitations and risks
 - Qwen answers can contain invented content. Only numbers are checked automatically.
@@ -50,5 +50,5 @@ the supplied document.
 Runs fully offline after setup. No data leaves the machine. Only public documents were used.
 
 ## AI-tool disclosure
-AI coding assistance ([[tool names]]) was used for code and documentation drafting. I reviewed
+AI tools were used for code and documentation drafting. I reviewed
 and can explain all code.

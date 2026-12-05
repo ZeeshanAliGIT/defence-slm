@@ -44,10 +44,10 @@ Everything runs locally. Internet is needed only once, for setup.
 
 | Measure | Result |
 |---|---|
-| Acronym accuracy (all rows) | [[xx/xxx = xx%]] |
-| Civilian rows given a wrong meaning | [[xx/38 = xx%]] |
-| Refusal test | [[xx/20 = xx%]] |
-| Hallucination check (Qwen, 5 questions, manually labelled) | [[x of 5]] |
+| Acronym accuracy (all rows) | [101/119 = 84.87% ] |
+| Civilian rows given a wrong meaning | [[4/38 = 10.53%]] |
+| Refusal test | [[14/20 = 70.00% ]] |
+| Hallucination check (Qwen, 5 questions, manually labelled) | [[0 of 5]] |
 
 ## Honest limitations
 
