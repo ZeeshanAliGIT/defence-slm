@@ -73,6 +73,8 @@ sentences were written by the author.
 
 ## AI-tool disclosure
 
-I used an AI assistant ([[Claude / name the tools you actually used]]) to help write and simplify the
-code (`app.py`, `eval.py`), draft test sentences and structure the documentation. I reviewed the code
-and can explain it. The test labels were checked by me.
+I defined the project scope, chose the approach (embedding-based acronym disambiguation,
+an extractive summariser, and use of a generative model), and built the test sets.
+I used Claude to help write and simplify the code, draft some test sentences, and structure
+the documentation. I reviewed all of the code, can explain how each part works, and checked
+every test label myself.
