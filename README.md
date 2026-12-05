@@ -75,6 +75,6 @@ sentences were written by the author.
 
 I defined the project scope, chose the approach (embedding-based acronym disambiguation,
 an extractive summariser, and use of a generative model), and built the test sets.
-I used Claude to help write and simplify the code, draft some test sentences, and structure
+I used AI to help write and simplify the code, draft some test sentences, and structure
 the documentation. I reviewed all of the code, can explain how each part works, and checked
 every test label myself.
